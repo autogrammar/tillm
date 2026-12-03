@@ -1,0 +1,73 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-615",
+  "summary": "Bump compatible dependencies via wellman deps sync",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-615/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "pyproject.toml"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "acc22fba3fe97b3fa75c847905fc5402741981bd",
+    "targetBranch": "main",
+    "outcome": "Update compatible dependency floors in pyproject.toml via wellman deps sync while preserving Python >=3.11 compatibility.",
+    "nonGoals": [
+      "Do not modify tillm application or transport source code",
+      "Do not bump goal past Requires-Python >=3.12 on a >=3.11 repository"
+    ],
+    "complexity": "XS",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxAffectedComponents": 1,
+      "maxImplementationFiles": 2,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Update compatible lower bounds in pyproject.toml via wellman deps sync.",
+      "components": [
+        {
+          "name": "dependency-manifests",
+          "paths": [
+            "pyproject.toml"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the commit bumping pyproject.toml dependency constraints."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src pytest -q",
+          "./project/governance-check.sh --base origin/main --actor ci"
+        ],
+        "evidence": "tillm test suite and CI governance checks pass cleanly."
+      }
+    ]
+  }
+}
