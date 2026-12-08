@@ -9,6 +9,7 @@ focuses on wiring parsed arguments to the controller layer.
 from __future__ import annotations
 
 import argparse
+from importlib.metadata import PackageNotFoundError, version as _pkg_version
 import json
 import os
 import select
@@ -459,6 +460,16 @@ def _nlp(args: argparse.Namespace) -> int:
     return 0 if result.ok else 1
 
 
+def _resolve_version() -> str:
+    try:
+        return _pkg_version("tillm")
+    except PackageNotFoundError:
+        version_file = Path(__file__).resolve().parents[2] / "VERSION"
+        if version_file.is_file():
+            return version_file.read_text(encoding="utf-8").strip()
+        return "0.1.44"
+
+
 def main(argv: list[str] | None = None) -> int:
     try:
         from .autoupdate import check_for_updates
@@ -466,7 +477,9 @@ def main(argv: list[str] | None = None) -> int:
     except Exception:
         pass
     parse_argv = sys.argv[1:] if argv is None else argv
-    args = _build_parser().parse_args(_normalize_extra_arg_tokens(list(parse_argv)))
+    parser = _build_parser()
+    parser.add_argument("-V", "--version", action="version", version=f"%(prog)s {_resolve_version()}")
+    args = parser.parse_args(_normalize_extra_arg_tokens(list(parse_argv)))
     bootstrap_project_env(getattr(args, "project", None))
     if args.action == "clients":
         _print(detect_clients(), args.format)
