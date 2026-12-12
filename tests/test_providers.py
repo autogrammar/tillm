@@ -412,12 +412,12 @@ class TestProviderOrder:
         )
 
     def test_resolve_drive_model_opencode_swaps_foreign_provider_prefix(self):
-        # A zai/-qualified request must not leak into an openrouter attempt;
-        # it falls back to the provider's default wire model instead.
+        # A foreign-qualified model is preserved for openrouter; the provider
+        # rejects an unknown vendor instead of silently running the default.
         prov.save_provider_token("openrouter", "tok", model="z-ai/glm-5.3")
         assert (
             prov.resolve_drive_model("opencode", "openrouter", "zai/glm-5.2")
-            == "openrouter/z-ai/glm-5.3"
+            == "openrouter/zai/glm-5.2"
         )
         assert (
             prov.resolve_drive_model("opencode", "openrouter", "glm-5.3")
@@ -426,6 +426,14 @@ class TestProviderOrder:
         assert (
             prov.resolve_drive_model("opencode", "z.ai", "openrouter/z-ai/glm-5.3")
             == "zai/glm-5.3"
+        )
+
+    def test_resolve_drive_model_opencode_preserves_openrouter_vendor_id(self):
+        assert (
+            prov.resolve_drive_model(
+                "opencode", "openrouter", "deepseek/deepseek-v4.1-flash-1017"
+            )
+            == "openrouter/deepseek/deepseek-v4.1-flash-1017"
         )
 
 
