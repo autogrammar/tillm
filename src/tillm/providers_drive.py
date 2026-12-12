@@ -130,12 +130,16 @@ def _opencode_drive_model(provider_id: str, model: str) -> str | None:
     bare = model
     prefix = re.sub(r"[^a-z0-9]+", "", provider_id.lower())
     if provider_id == "openrouter":
-        if bare and "/" in bare and not bare.startswith("openrouter/"):
-            bare = ""  # qualified for another provider; use the default wire id
+        if bare.startswith("openrouter/"):
+            return bare
+        # OpenRouter wire ids are ``vendor/model``. Preserve the requested id
+        # instead of silently replacing it with the provider default; an
+        # unknown vendor then fails at the provider instead of running a
+        # different model than the caller asked for.
         bare = bare or (provider_default_model(provider_id) or "")
         if not bare:
             return None
-        return bare if bare.startswith("openrouter/") else f"openrouter/{bare}"
+        return f"openrouter/{bare}"
     if bare.startswith("openrouter/"):
         bare = ""
     if bare and "/" in bare and not bare.startswith(f"{prefix}/"):
