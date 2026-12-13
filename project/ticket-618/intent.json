@@ -1,0 +1,18 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-618",
+  "summary": "Export client registry as packaged JSON",
+  "workstream": "application",
+  "classification": {"kind": "SERVICE", "priority": "P2", "origin": "health"},
+  "allowedPaths": [
+    "project/ticket-618/**",
+    "project/TICKETS.md",
+    "src/tillm/registry.py",
+    "src/tillm/client-registry.json"
+  ],
+  "forbiddenPaths": ["project/ticket-*/user-*.md"],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null
+}

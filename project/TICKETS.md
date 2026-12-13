@@ -15,4 +15,5 @@
 | **ticket-615** | [`README.md`](./ticket-615/README.md) | - | - | - | - | - |
 | **ticket-616** | [`README.md`](./ticket-616/README.md) | - | - | - | - | - |
 | **ticket-617** | [`README.md`](./ticket-617/README.md) | - | - | - | - | - |
+| **ticket-618** | [`README.md`](./ticket-618/README.md) | - | - | - | - | - |
 <!-- AUTO:TICKET_INDEX:END -->
