@@ -59,6 +59,25 @@ def _strip_drive_prefix(text: str) -> str:
     return stripped
 
 
+def _intent_from_dsl_steps(
+    steps: list[Any],
+    text: str,
+    default_client: str | None,
+    dsl: Any,
+) -> ShellIntent | None:
+    for step in steps:
+        if not isinstance(step, dict):
+            continue
+        action = str(step.get("action") or "")
+        if action not in {"tillm.drive", "shell_llm_drive", "drive_shell_llm"}:
+            continue
+        config = step.get("config") if isinstance(step.get("config"), dict) else {}
+        client_id = normalize_client_id(str(config.get("client") or default_client or "aider"))
+        prompt = str(config.get("prompt") or config.get("text") or text).strip()
+        return ShellIntent(client_id=client_id, prompt=prompt, source="nlp2dsl", raw_dsl=dsl)
+    return None
+
+
 def _intent_from_nlp2dsl(text: str, default_client: str | None) -> ShellIntent | None:
     enabled = os.getenv("TILLM_NLP2DSL", "").strip().lower() in {"1", "true", "yes", "on"}
     if not enabled:
@@ -75,17 +94,7 @@ def _intent_from_nlp2dsl(text: str, default_client: str | None) -> ShellIntent |
     steps = dsl.get("steps") if isinstance(dsl, dict) else None
     if not isinstance(steps, list):
         return None
-    for step in steps:
-        if not isinstance(step, dict):
-            continue
-        action = str(step.get("action") or "")
-        if action not in {"tillm.drive", "shell_llm_drive", "drive_shell_llm"}:
-            continue
-        config = step.get("config") if isinstance(step.get("config"), dict) else {}
-        client_id = normalize_client_id(str(config.get("client") or default_client or "aider"))
-        prompt = str(config.get("prompt") or config.get("text") or text).strip()
-        return ShellIntent(client_id=client_id, prompt=prompt, source="nlp2dsl", raw_dsl=dsl)
-    return None
+    return _intent_from_dsl_steps(steps, text, default_client, dsl)
 
 
 def intent_from_text(text: str, *, default_client: str | None = None) -> ShellIntent:
