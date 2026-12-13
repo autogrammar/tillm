@@ -39,6 +39,9 @@ where = ["src"]
 # the wildcard picks up every subpackage.
 include = ["tillm", "tillm.*"]
 
+[tool.setuptools.package-data]
+"tillm" = ["client-registry.json"]
+
 [tool.pytest.ini_options]
 addopts = "-p wellmanifest_governance"
 testpaths = ["tests"]

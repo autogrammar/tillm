@@ -1,0 +1,93 @@
+{
+  "schema": "tillm.client-registry/v1",
+  "clients": [
+    {
+      "id": "claude-code",
+      "label": "Claude Code",
+      "commands": [
+        "claude",
+        "claude-code"
+      ],
+      "aliases": [
+        "claude",
+        "anthropic"
+      ]
+    },
+    {
+      "id": "aider",
+      "label": "aider",
+      "commands": [
+        "aider"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "codex",
+      "label": "Codex CLI",
+      "commands": [
+        "codex"
+      ],
+      "aliases": [
+        "codex-cli",
+        "openai-codex"
+      ]
+    },
+    {
+      "id": "gemini-cli",
+      "label": "Gemini CLI",
+      "commands": [
+        "gemini"
+      ],
+      "aliases": [
+        "gemini"
+      ]
+    },
+    {
+      "id": "cline",
+      "label": "Cline",
+      "commands": [
+        "cline"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "qwen-code",
+      "label": "Qwen Code",
+      "commands": [
+        "qwen-code",
+        "qwen"
+      ],
+      "aliases": [
+        "qwen"
+      ]
+    },
+    {
+      "id": "opencode",
+      "label": "OpenCode",
+      "commands": [
+        "opencode"
+      ],
+      "aliases": [
+        "open-code"
+      ]
+    },
+    {
+      "id": "crush",
+      "label": "Crush",
+      "commands": [
+        "crush"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "devin",
+      "label": "Devin CLI",
+      "commands": [
+        "devin"
+      ],
+      "aliases": [
+        "devin-cli"
+      ]
+    }
+  ]
+}
