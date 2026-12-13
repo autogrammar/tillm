@@ -200,11 +200,12 @@ _SPECS: tuple[ShellClientSpec, ...] = (
         prompt_mode="stdin",
         aliases=("open-code",),
         model_flag="-m",
-        execute_args=("run", "--dangerously-skip-permissions"),
+        execute_args=("run", "--pure", "--auto"),
         notes=(
-            "Non-interactive via opencode run; prompt is read from stdin when "
-            "omitted. Models use opencode's provider/model form (e.g. "
-            "zai/glm-5.3)."
+            "Non-interactive via opencode run --pure --auto (no external plugins "
+            "and unattended permission approval on opencode 1.19.6+); prompt is "
+            "read from stdin when omitted. Models use opencode's provider/model "
+            "form (e.g. zai/glm-5.3)."
         ),
     ),
     ShellClientSpec(

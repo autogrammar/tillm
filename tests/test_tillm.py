@@ -72,7 +72,7 @@ EXPECTED_EXECUTE_ARGS: dict[str, tuple[str, ...]] = {
     "gemini-cli": ("-p", "--approval-mode", "auto_edit"),
     "cline": (),
     "qwen-code": ("-p", "--approval-mode", "yolo"),
-    "opencode": ("run", "--dangerously-skip-permissions"),
+    "opencode": ("run", "--pure", "--auto"),
     "crush": (),
     "devin": ("-p",),
 }
@@ -103,6 +103,13 @@ def test_registry_lists_all_shell_clients() -> None:
         assert spec.id == client_id
         assert spec.commands
         assert spec.prompt_mode in {"stdin", "message-file", "arg"}
+
+
+def test_opencode_execute_args_use_pure_auto_without_legacy_flag() -> None:
+    spec = get_client_spec("opencode")
+    assert spec is not None
+    assert spec.execute_args == ("run", "--pure", "--auto")
+    assert "--dangerously-skip-permissions" not in spec.execute_args
 
 
 def test_detect_clients_marks_available_from_injected_which() -> None:
