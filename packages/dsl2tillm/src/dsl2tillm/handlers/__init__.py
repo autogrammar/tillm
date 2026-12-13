@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -20,22 +21,42 @@ class HandlerResult:
         return {"ok": self.ok, "output": self.output, "data": self.data, "error": self.error}
 
 
-def run_query(payload: dict[str, Any], *, workdir: Path, default_file: str | None = None) -> HandlerResult:
+def _json_result(
+    payload: dict[str, Any],
+    *,
+    ok: bool = True,
+    output_payload: Any = None,
+    error: str | None = None,
+) -> HandlerResult:
+    """Serialize handler payload consistently into a HandlerResult."""
+    rendered = payload if output_payload is None else output_payload
+    return HandlerResult(ok=ok, output=json.dumps(rendered, indent=2), data=payload, error=error)
+
+
+def _outcome_result(outcome: Any) -> HandlerResult:
+    return _json_result(
+        outcome.to_dict(),
+        ok=outcome.ok,
+        error=None if outcome.ok else outcome.message,
+    )
+
+
+def run_query(
+    payload: dict[str, Any], *, workdir: Path, default_file: str | None = None
+) -> HandlerResult:
     verb = str(payload["verb"]).upper()
-    if verb == "HEALTH":
-        return _health()
-    if verb == "CLIENTS":
-        return _clients()
-    if verb == "ORIENT":
-        return _orient()
-    if verb == "ACTIONS":
-        return _actions()
-    if verb == "VALIDATE":
-        return _validate(payload)
-    if verb == "RESOLVE":
-        return _resolve(payload)
-    if verb == "DOCKER_STATUS":
-        return _docker_status()
+    handlers: dict[str, Callable[[dict[str, Any]], HandlerResult]] = {
+        "HEALTH": lambda _p: _health(),
+        "CLIENTS": lambda _p: _clients(),
+        "ORIENT": lambda _p: _orient(),
+        "ACTIONS": lambda _p: _actions(),
+        "VALIDATE": _validate,
+        "RESOLVE": _resolve,
+        "DOCKER_STATUS": lambda _p: _docker_status(),
+    }
+    handler = handlers.get(verb)
+    if handler is not None:
+        return handler(payload)
     return HandlerResult(ok=False, error=f"unknown query verb: {verb}")
 
 
@@ -56,34 +77,34 @@ def run_command(
 def _health() -> HandlerResult:
     from tillm.validation import ecosystem_status
 
-    data = ecosystem_status()
-    return HandlerResult(ok=True, output=json.dumps(data, indent=2), data=data)
+    return _json_result(ecosystem_status())
 
 
 def _clients() -> HandlerResult:
     from tillm.registry import detect_clients
 
     rows = detect_clients()
-    return HandlerResult(ok=True, output=json.dumps(rows, indent=2), data={"clients": rows})
+    return _json_result({"clients": rows}, output_payload=rows)
 
 
 def _orient() -> HandlerResult:
     from tillm.registry import detect_clients
 
-    rows = detect_clients()
-    data = {
-        "backend": os.getenv("TILLM_BACKEND", "binary"),
-        "compose_file": os.getenv("TILLM_COMPOSE_FILE", ""),
-        "clients": rows,
-    }
-    return HandlerResult(ok=True, output=json.dumps(data, indent=2), data=data)
+    return _json_result(
+        {
+            "backend": os.getenv("TILLM_BACKEND", "binary"),
+            "compose_file": os.getenv("TILLM_COMPOSE_FILE", ""),
+            "clients": detect_clients(),
+        }
+    )
 
 
 def _actions() -> HandlerResult:
     from tillm.validation import TILLM_DRIVE_ACTIONS
 
-    data = {"actions": sorted(TILLM_DRIVE_ACTIONS), "verbs": ["DRIVE", "DRIVE_MATRIX"]}
-    return HandlerResult(ok=True, output=json.dumps(data, indent=2), data=data)
+    return _json_result(
+        {"actions": sorted(TILLM_DRIVE_ACTIONS), "verbs": ["DRIVE", "DRIVE_MATRIX"]}
+    )
 
 
 def _validate(payload: dict[str, Any]) -> HandlerResult:
@@ -92,10 +113,11 @@ def _validate(payload: dict[str, Any]) -> HandlerResult:
     client = payload.get("client")
     if client:
         result = validate_client_readiness(str(client))
-        data = result.to_dict()
-        return HandlerResult(ok=result.ok, output=json.dumps(data, indent=2), data=data, error=data["errors"][0] if data["errors"] else None)
-    data = ecosystem_status()
-    return HandlerResult(ok=bool(data.get("ok")), output=json.dumps(data, indent=2), data=data)
+        res_dict = result.to_dict()
+        errors = res_dict.get("errors") or []
+        return _json_result(res_dict, ok=result.ok, error=errors[0] if errors else None)
+    eco = ecosystem_status()
+    return _json_result(eco, ok=bool(eco.get("ok")))
 
 
 def _resolve(payload: dict[str, Any]) -> HandlerResult:
@@ -114,7 +136,7 @@ def _docker_status() -> HandlerResult:
 
     rows = docker_service_status()
     ok = bool(rows) and "error" not in rows[0]
-    return HandlerResult(ok=ok, output=json.dumps(rows, indent=2), data={"services": rows})
+    return _json_result({"services": rows}, ok=ok, output_payload=rows)
 
 
 def _drive(payload: dict[str, Any], *, workdir: Path) -> HandlerResult:
@@ -132,13 +154,7 @@ def _drive(payload: dict[str, Any], *, workdir: Path) -> HandlerResult:
             backend=str(payload.get("backend", "binary")),  # type: ignore[arg-type]
         )
     )
-    data = result.to_dict()
-    return HandlerResult(
-        ok=result.ok,
-        output=json.dumps(data, indent=2),
-        data=data,
-        error=None if result.ok else result.message,
-    )
+    return _outcome_result(result)
 
 
 def _drive_matrix(payload: dict[str, Any], *, workdir: Path) -> HandlerResult:
@@ -147,7 +163,9 @@ def _drive_matrix(payload: dict[str, Any], *, workdir: Path) -> HandlerResult:
 
     project = Path(str(payload.get("project") or workdir))
     if payload.get("all_clients"):
-        client_ids = resolve_client_ids(all_clients=True, available_only=bool(payload.get("available_only", True)))
+        client_ids = resolve_client_ids(
+            all_clients=True, available_only=bool(payload.get("available_only", True))
+        )
     else:
         client_ids = resolve_client_ids(
             clients=str(payload.get("clients", "")),
@@ -167,10 +185,4 @@ def _drive_matrix(payload: dict[str, Any], *, workdir: Path) -> HandlerResult:
             backend=str(payload.get("backend", "binary")),  # type: ignore[arg-type]
         )
     )
-    data = matrix.to_dict()
-    return HandlerResult(
-        ok=matrix.ok,
-        output=json.dumps(data, indent=2),
-        data=data,
-        error=None if matrix.ok else matrix.message,
-    )
+    return _outcome_result(matrix)

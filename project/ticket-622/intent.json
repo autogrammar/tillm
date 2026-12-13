@@ -1,0 +1,25 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-622",
+  "summary": "Consolidate handler result data serialization for PLF-055",
+  "workstream": "application",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-622/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "packages/dsl2tillm/src/dsl2tillm/handlers/__init__.py",
+    "packages/dsl2tillm/tests/test_bus.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null
+}
