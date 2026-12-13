@@ -1,0 +1,10 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-619",
+  "summary": "Reduce _intent_from_nlp2dsl complexity",
+  "workstream": "application",
+  "classification": {"kind": "SERVICE", "priority": "P2", "origin": "health"},
+  "allowedPaths": ["project/ticket-619/**", "project/TICKETS.md", "src/tillm/nlp.py"],
+  "forbiddenPaths": ["project/ticket-*/user-*.md"],
+  "stacks": [], "dependsOn": [], "conflictsWith": [], "integrationTicket": null
+}
