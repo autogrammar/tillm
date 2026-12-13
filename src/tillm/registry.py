@@ -21,6 +21,7 @@ WhichFn = Callable[[str], str | None]
 
 DEFAULT_EXECUTE_PROFILE = "default"
 KNOWN_EXECUTE_PROFILES = ("default", "automation")
+CLIENT_REGISTRY_SCHEMA = "tillm.client-registry/v1"
 
 
 @dataclass(frozen=True)
@@ -250,6 +251,27 @@ def iter_client_specs() -> tuple[ShellClientSpec, ...]:
     return _SPECS
 
 
+def registry_document() -> dict[str, object]:
+    """Return the declarative client registry as stable serializable data.
+
+    Downstream projects (for example Koru) consume this document instead of
+    duplicating token/binary lists. The packaged ``client-registry.json`` ships
+    the same structure so it can be read without importing tillm.
+    """
+    return {
+        "schema": CLIENT_REGISTRY_SCHEMA,
+        "clients": [
+            {
+                "id": spec.id,
+                "label": spec.label,
+                "commands": list(spec.commands),
+                "aliases": list(spec.aliases),
+            }
+            for spec in _SPECS
+        ],
+    }
+
+
 def get_client_spec(client_id: str) -> ShellClientSpec | None:
     normalized = normalize_client_id(client_id)
     for spec in _SPECS:
@@ -330,6 +352,7 @@ def normalize_execute_profile(raw: str | None) -> str:
 
 
 __all__ = [
+    "CLIENT_REGISTRY_SCHEMA",
     "DEFAULT_EXECUTE_PROFILE",
     "KNOWN_EXECUTE_PROFILES",
     "ClientTransport",
@@ -342,5 +365,6 @@ __all__ = [
     "normalize_client_id",
     "normalize_execute_profile",
     "registered_client_ids",
+    "registry_document",
     "resolve_client_ids",
 ]
