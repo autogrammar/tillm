@@ -1,0 +1,23 @@
+{
+  "artifactSha256": "sha256:d3736968982a07fa3f9d356a51c0eef92e2a4d65c77cd6d7f729be7d5c4cf88f",
+  "entryCount": 9,
+  "extraArtifacts": [
+    {
+      "artifactSha256": "sha256:08ddc20644423d85bae815dfbd8468f7c478fcb0ddae512edb12b838f2ab0b7c",
+      "format": "toon@1",
+      "path": "src/tillm/generated/client-registry.toon"
+    }
+  ],
+  "generator": {
+    "name": "wellmanifest-registry",
+    "version": "0.1.0"
+  },
+  "projectionId": "TILLM_CLIENTS_V1",
+  "schema": "wellmanifest.registry/sidecar/v1",
+  "semanticSha256": "sha256:2bbbc1b306f70018d42bf6d07ca63c1a2bb8cde955509526c0e1531d2dee4d54",
+  "source": "src/tillm/client-registry.registry.policy",
+  "specSha256": "sha256:bf3b68c06737b3cbccd06939e7672107c57c710ef61e919f32cc21fae2a3a6f2",
+  "target": "src/tillm/generated/client-registry.projection.json",
+  "targetFormat": "repo-json@1",
+  "targetSchema": "wellmanifest.registry/connectors/v1"
+}

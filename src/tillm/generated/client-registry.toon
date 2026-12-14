@@ -1,0 +1,11 @@
+# wellmanifest.registry/toon@1 projection=TILLM_CLIENTS_V1 schema=wellmanifest.registry/connectors/v1
+entries[9]{id,uri,source_kind,effects}:
+  aider,connector://aider,connector,read
+  claude-code,connector://claude-code,connector,read
+  cline,connector://cline,connector,read
+  codex,connector://codex,connector,read
+  crush,connector://crush,connector,read
+  devin,connector://devin,connector,read
+  gemini-cli,connector://gemini-cli,connector,read
+  opencode,connector://opencode,connector,read
+  qwen-code,connector://qwen-code,connector,read
