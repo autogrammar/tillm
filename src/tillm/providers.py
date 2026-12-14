@@ -25,7 +25,7 @@ from tillm.providers_probe import (
     probe_provider,
     probe_provider_completion,
 )
-from tillm.providers_registry import (
+from tillm.providers_catalog import (
     get_provider_spec,
     iter_provider_specs,
     normalize_provider_id,
