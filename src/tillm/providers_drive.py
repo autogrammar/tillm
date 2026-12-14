@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 import re
 
-from tillm.providers_registry import get_provider_spec, normalize_provider_id
+from tillm.providers_catalog import get_provider_spec, normalize_provider_id
 from tillm.providers_store import (
     get_default_provider,
     get_stored_provider_order,

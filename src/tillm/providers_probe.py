@@ -7,7 +7,7 @@ import os
 import urllib.error
 import urllib.request
 
-from tillm.providers_registry import get_provider_spec
+from tillm.providers_catalog import get_provider_spec
 from tillm.providers_store import (
     provider_default_model,
     resolve_provider_token,

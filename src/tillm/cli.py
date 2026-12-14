@@ -480,11 +480,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = _build_parser()
     parser.add_argument("-V", "--version", action="version", version=f"%(prog)s {_resolve_version()}")
     args = parser.parse_args(_normalize_extra_arg_tokens(list(parse_argv)))
-    bootstrap_project_env(getattr(args, "project", None))
     if args.action == "clients":
         _print(detect_clients(), args.format)
         return 0
     if args.action == "drive":
+        bootstrap_project_env(getattr(args, "project", None))
         return _drive(args)
     if args.action == "providers":
         return _providers_list(args)

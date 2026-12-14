@@ -7,7 +7,7 @@ import os
 import stat
 from pathlib import Path
 
-from tillm.providers_registry import get_provider_spec, normalize_provider_id
+from tillm.providers_catalog import get_provider_spec, normalize_provider_id
 from tillm.providers_types import is_subscription_order_token
 
 
