@@ -1,0 +1,31 @@
+DOCUMENT TILLM_CLIENT_REGISTRY
+VERSION 1
+LANGUAGE EN
+MODE STRICT
+PURPOSE "Declarative Policy DSL v1.1 registry rules for autogrammar/tillm client registry"
+POLICY "wellmanifest.registry/policy/v1"
+
+SOURCE CLIENT_ENTRIES
+  KIND = "connector"
+  ADAPTER = "json-entries@v1"
+  COLLECTION_KEY = "clients"
+  ROOTS = ["src/tillm/client-registry.json"]
+  SYMLINKS = "forbid"
+  PIN_MODE = "content-sha256"
+END
+
+PROJECTION TILLM_CLIENTS_V1
+  SCHEMA = "wellmanifest.registry/connectors/v1"
+  FORMAT = "repo-json@1"
+  OUTPUT = "src/tillm/generated/client-registry.projection.json"
+  ALSO_EMIT = ["toon@1"]
+  SORT_BY = ["id"]
+END
+
+RULE REG-SEC-001 TYPE FORBIDDEN
+WHEN ENTRY.HAS_SECRET_LITERAL = TRUE OR ENTRY.IS_SYMLINK = TRUE
+FORBID INCLUDE
+
+RULE REG-CLI-001 TYPE REQUIRED
+WHEN ENTRY.ID != ""
+DO INCLUDE TARGET = TILLM_CLIENTS_V1

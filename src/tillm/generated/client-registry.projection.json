@@ -1,0 +1,113 @@
+{
+  "authority": "catalog_only_no_execution_grant",
+  "entries": [
+    {
+      "content_sha256": "sha256:f0b13179f7b05ce2e9f0c7cca5ec5439e1d0374a90d1321623cbb37dde447275",
+      "effects": [
+        "read"
+      ],
+      "id": "aider",
+      "source_id": "CLIENT_ENTRIES",
+      "source_kind": "connector",
+      "source_path": "src/tillm/client-registry.json",
+      "uri": "connector://aider"
+    },
+    {
+      "content_sha256": "sha256:f0b13179f7b05ce2e9f0c7cca5ec5439e1d0374a90d1321623cbb37dde447275",
+      "effects": [
+        "read"
+      ],
+      "id": "claude-code",
+      "source_id": "CLIENT_ENTRIES",
+      "source_kind": "connector",
+      "source_path": "src/tillm/client-registry.json",
+      "uri": "connector://claude-code"
+    },
+    {
+      "content_sha256": "sha256:f0b13179f7b05ce2e9f0c7cca5ec5439e1d0374a90d1321623cbb37dde447275",
+      "effects": [
+        "read"
+      ],
+      "id": "cline",
+      "source_id": "CLIENT_ENTRIES",
+      "source_kind": "connector",
+      "source_path": "src/tillm/client-registry.json",
+      "uri": "connector://cline"
+    },
+    {
+      "content_sha256": "sha256:f0b13179f7b05ce2e9f0c7cca5ec5439e1d0374a90d1321623cbb37dde447275",
+      "effects": [
+        "read"
+      ],
+      "id": "codex",
+      "source_id": "CLIENT_ENTRIES",
+      "source_kind": "connector",
+      "source_path": "src/tillm/client-registry.json",
+      "uri": "connector://codex"
+    },
+    {
+      "content_sha256": "sha256:f0b13179f7b05ce2e9f0c7cca5ec5439e1d0374a90d1321623cbb37dde447275",
+      "effects": [
+        "read"
+      ],
+      "id": "crush",
+      "source_id": "CLIENT_ENTRIES",
+      "source_kind": "connector",
+      "source_path": "src/tillm/client-registry.json",
+      "uri": "connector://crush"
+    },
+    {
+      "content_sha256": "sha256:f0b13179f7b05ce2e9f0c7cca5ec5439e1d0374a90d1321623cbb37dde447275",
+      "effects": [
+        "read"
+      ],
+      "id": "devin",
+      "source_id": "CLIENT_ENTRIES",
+      "source_kind": "connector",
+      "source_path": "src/tillm/client-registry.json",
+      "uri": "connector://devin"
+    },
+    {
+      "content_sha256": "sha256:f0b13179f7b05ce2e9f0c7cca5ec5439e1d0374a90d1321623cbb37dde447275",
+      "effects": [
+        "read"
+      ],
+      "id": "gemini-cli",
+      "source_id": "CLIENT_ENTRIES",
+      "source_kind": "connector",
+      "source_path": "src/tillm/client-registry.json",
+      "uri": "connector://gemini-cli"
+    },
+    {
+      "content_sha256": "sha256:f0b13179f7b05ce2e9f0c7cca5ec5439e1d0374a90d1321623cbb37dde447275",
+      "effects": [
+        "read"
+      ],
+      "id": "opencode",
+      "source_id": "CLIENT_ENTRIES",
+      "source_kind": "connector",
+      "source_path": "src/tillm/client-registry.json",
+      "uri": "connector://opencode"
+    },
+    {
+      "content_sha256": "sha256:f0b13179f7b05ce2e9f0c7cca5ec5439e1d0374a90d1321623cbb37dde447275",
+      "effects": [
+        "read"
+      ],
+      "id": "qwen-code",
+      "source_id": "CLIENT_ENTRIES",
+      "source_kind": "connector",
+      "source_path": "src/tillm/client-registry.json",
+      "uri": "connector://qwen-code"
+    }
+  ],
+  "entry_count": 9,
+  "generated_by": "wellmanifest-registry/0.1.0",
+  "grants_execution_authority": false,
+  "projection_id": "TILLM_CLIENTS_V1",
+  "schema": "wellmanifest.registry/projection/v1",
+  "source_dsl": "src/tillm/client-registry.registry.policy",
+  "spec_sha256": "sha256:bf3b68c06737b3cbccd06939e7672107c57c710ef61e919f32cc21fae2a3a6f2",
+  "target_schema": "wellmanifest.registry/connectors/v1",
+  "ttl": null
+}
