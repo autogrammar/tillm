@@ -23,4 +23,5 @@
 | **ticket-623** | [`README.md`](./ticket-623/README.md) | - | - | - | - | - |
 | **ticket-624** | [`README.md`](./ticket-624/README.md) | - | - | - | - | - |
 | **ticket-625** | [`README.md`](./ticket-625/README.md) | - | - | - | - | - |
+| **ticket-626** | [`README.md`](./ticket-626/README.md) | - | - | - | - | - |
 <!-- AUTO:TICKET_INDEX:END -->
