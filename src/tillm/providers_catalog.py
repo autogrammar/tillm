@@ -13,19 +13,20 @@ _LOCAL_GATEWAY_PROVIDERS: tuple[ProviderSpec, ...] = (
         "OQLLM_API_KEY",
         docs_url="https://oqllm.com/docs",
         openai_base_url="http://127.0.0.1:11437/v1",
-        probe_models=("deepseek-v4.1-flash-1017", "d1:3b"),
+        probe_models=("deepseek-v4.1-flash-1017", "d1:2b"),
         default_model="deepseek-v4.1-flash-1017",
         aliases=("oqllm-proxy",),
         models=(
             "deepseek-v4.1-flash-1017",
             "deepseek-v4-pro",
-            "d1:3b",
+            "d1:2b",
+            "d1-omni:2b",
             "glm-5.3",
             "gemini-3.8-flash",
         ),
         notes=(
             "Local OQLLM proxy; routes to OpenRouter DeepSeek-1017, SubLLM, "
-            "and Liquid d1:3b."
+            "and Liquid d1:2b (d1-omni:2b for audio/voice)."
         ),
     ),
 )
