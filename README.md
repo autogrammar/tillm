@@ -224,7 +224,7 @@ Copy `.env.example` → `.env`. tillm **auto-loads** `<project>/.env` (via `proj
 
 ```bash
 # .env — tillm reads this automatically from project root
-OPENROUTER_API_KEY=sk-or-v1-...
+OPENROUTER_API_KEY=<your-openrouter-api-key>
 LLM_MODEL=openrouter/deepseek/deepseek-v4-pro
 AIDER_MODEL=openrouter/deepseek/deepseek-v4-pro   # optional; defaults from LLM_MODEL
 
@@ -323,6 +323,14 @@ See [examples/README.md](examples/README.md).
 | [SUMD.md](SUMD.md) | Architecture description |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |
 | [TODO.md](TODO.md) | Remaining work |
+
+## Repository metadata maintenance
+
+The GitHub description and topics of this repository are maintained centrally
+by the `org-metadata-sync` workflow in
+[semcod/.github](https://github.com/semcod/.github), which runs on its own
+schedule in metadata-only mode. This repository does not need a local trigger
+workflow or an `ORG_SYNC_PAT` secret.
 
 ## License
 

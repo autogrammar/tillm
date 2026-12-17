@@ -1,0 +1,74 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-627",
+  "summary": "Retire the failing trigger-org-sync workflow (central metadata sync covers it)",
+  "workstream": "governance",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-627/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    ".github/workflows/trigger-org-sync.yml",
+    "README.md"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "4e7f70ad211d643381d4036fc8490bf728329d34",
+    "targetBranch": "main",
+    "outcome": "autogrammar/tillm no longer runs a push-triggered workflow that fails on every push; semcod/.github org-metadata-sync keeps its description and topics in sync centrally.",
+    "nonGoals": [
+      "No source or package change.",
+      "No change to the central coordinator or its secrets."
+    ],
+    "complexity": "XS",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Delete the consumer trigger; the managed central schedule (semcod/.github PR #10) is the single metadata writer.",
+      "components": [
+        {
+          "name": "governance",
+          "paths": [
+            ".github/workflows/trigger-org-sync.yml",
+            "README.md"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Restore .github/workflows/trigger-org-sync.yml from the parent commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "./project/governance-check.sh"
+        ],
+        "evidence": "project/ticket-627/README.md"
+      }
+    ]
+  }
+}
