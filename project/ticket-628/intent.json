@@ -1,0 +1,25 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-628",
+  "summary": "Normalize OQLLM model ID for completion preflight",
+  "workstream": "application",
+  "classification": {
+    "kind": "BUG",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-628/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "src/tillm/providers_probe.py",
+    "tests/test_oqllm_provider_and_cli_fastpath.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null
+}

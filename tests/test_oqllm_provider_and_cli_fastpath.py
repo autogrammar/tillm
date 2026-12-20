@@ -62,3 +62,53 @@ def test_read_only_commands_skip_bootstrap(argv, monkeypatch, capsys) -> None:
     assert cli.main(argv) == 0
     capsys.readouterr()
     assert calls == []
+
+
+@pytest.mark.parametrize(
+    ("explicit", "stored", "expected"),
+    [
+        ("oqllm/deepseek/deepseek-v4.1-flash-1214", "", "deepseek/deepseek-v4.1-flash-1214"),
+        (None, "oqllm/deepseek/deepseek-v4.1-flash-1214", "deepseek/deepseek-v4.1-flash-1214"),
+        ("deepseek/deepseek-v4.1-flash-1214", "", "deepseek/deepseek-v4.1-flash-1214"),
+        ("deepseek-v4.1-flash-1017", "", "deepseek-v4.1-flash-1017"),
+    ],
+)
+def test_oqllm_completion_preflight_uses_wire_model(monkeypatch, explicit, stored, expected):
+    from tillm import providers, providers_probe
+
+    payloads = []
+    monkeypatch.setattr(providers_probe, "resolve_provider_token", lambda _: "local")
+    monkeypatch.setattr(providers_probe, "provider_default_model", lambda _: stored)
+
+    def fake_http(url, *, payload, **kwargs):
+        assert url == "http://127.0.0.1:11437/v1/chat/completions"
+        payloads.append(payload)
+        return 200, "{}"
+
+    monkeypatch.setattr(providers, "_http_json", fake_http)
+    result = providers.probe_provider_completion("oqllm", model=explicit)
+
+    assert result.ok
+    assert payloads[0]["model"] == expected
+    assert payloads[0]["max_tokens"] == 64
+    assert payloads[0]["messages"] == [{"role": "user", "content": "Reply only OK."}]
+    assert result.model == expected
+
+
+def test_oqllm_diagnosis_accepts_qualified_configured_model(monkeypatch):
+    from tillm import providers, providers_probe
+
+    wire = "deepseek/deepseek-v4.1-flash-1214"
+    monkeypatch.setattr(providers_probe, "resolve_provider_token", lambda _: "local")
+    monkeypatch.setattr(
+        providers_probe, "stored_provider_entry", lambda _: {"model": f"oqllm/{wire}"}
+    )
+
+    def fake_http(url, **kwargs):
+        assert url.endswith("/models")
+        return 200, '{"data":[{"id":"deepseek/deepseek-v4.1-flash-1214"}]}'
+
+    monkeypatch.setattr(providers, "_http_json", fake_http)
+    diagnosis = providers.diagnose_provider("oqllm")
+
+    assert all(item.code != "model_unknown" for item in diagnosis.items)
