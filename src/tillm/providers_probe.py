@@ -174,10 +174,17 @@ def probe_provider(provider_id: str, *, model: str | None = None) -> ProbeResult
     )
 
 
+def _wire_model(spec: ProviderSpec, model: str) -> str:
+    """Remove the OpenCode provider selector from OQLLM's wire model ID."""
+    if spec.id == "oqllm":
+        return model.removeprefix("oqllm/")
+    return model
+
+
 def probe_provider_completion(
     provider_id: str, *, model: str | None = None, timeout: float = 15.0
 ) -> ProbeResult:
-    """One-token chat completion probe; catches quota exhaustion ``/models`` misses."""
+    """Bounded chat completion probe; catch quota exhaustion missed by model listing."""
     spec = get_provider_spec(provider_id)
     if not spec.openai_base_url:
         return ProbeResult(
@@ -197,6 +204,7 @@ def probe_provider_completion(
     wire = (model or "").strip() or provider_default_model(spec.id) or (
         spec.probe_models[0] if spec.probe_models else ""
     )
+    wire = _wire_model(spec, wire)
     if not wire:
         return ProbeResult(provider_id=spec.id, ok=True, detail="no model to probe")
     headers = {"Authorization": f"Bearer {token}"}
@@ -209,14 +217,18 @@ def probe_provider_completion(
                 "X-OpenRouter-Title": os.getenv("OPENROUTER_APP_NAME", "tillm"),
             }
         )
+    # Reasoning-capable OQLLM models may spend a one-token budget without
+    # returning usable content. Bound the probe while leaving room for a reply.
+    prompt = "Reply only OK." if spec.id == "oqllm" else "ok"
+    max_tokens = 64 if spec.id == "oqllm" else 1
     status, body = _http_json(
         f"{spec.openai_base_url.rstrip('/')}/chat/completions",
         method="POST",
         headers=headers,
         payload={
             "model": wire,
-            "messages": [{"role": "user", "content": "ok"}],
-            "max_tokens": 1,
+            "messages": [{"role": "user", "content": prompt}],
+            "max_tokens": max_tokens,
             "stream": False,
         },
         timeout=timeout,
@@ -321,6 +333,8 @@ def diagnose_provider(provider_id: str) -> ProviderDiagnosis:
 
     configured_model = stored_provider_entry(spec.id).get("model", "").strip() or None
     effective_model = configured_model or spec.default_model
+    if effective_model:
+        effective_model = _wire_model(spec, effective_model)
 
     if token or spec.kind == "local":
         listing = list_provider_models(spec.id)
@@ -348,7 +362,9 @@ def diagnose_provider(provider_id: str) -> ProviderDiagnosis:
             )
 
         if spec.kind != "subscription":
-            result = probe_provider(spec.id, model=effective_model if spec.anthropic_base_url else None)
+            result = probe_provider(
+                spec.id, model=effective_model if spec.anthropic_base_url else None
+            )
             if result.ok:
                 items.append(
                     DiagnosisItem("ok", "probe", f"probe OK ({result.model or 'endpoint'})")
