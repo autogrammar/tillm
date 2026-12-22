@@ -1,0 +1,53 @@
+{
+  "schema": "poa.process/v1",
+  "process_ref": "poa://autogrammar.tillm/process/verify-and-drive/v1",
+  "title": "Verify tillm provider registry and text-interface execution contracts",
+  "owner": "service:autogrammar-tillm",
+  "input_schema_ref": "schema://autogrammar.tillm/drive/verify-request/v1",
+  "output_schema_ref": "schema://autogrammar.tillm/drive/verify-receipt/v1",
+  "policy_refs": [
+    "policy://autogrammar.tillm/governance/conformance/v1"
+  ],
+  "steps": [
+    {
+      "id": "verify_provider_registry",
+      "capability_ref": "capability://autogrammar.tillm/providers/verify/v1",
+      "kind": "command",
+      "effects": [
+        "local_write"
+      ],
+      "depends_on": [],
+      "requires_approval": false,
+      "timeout_seconds": 300,
+      "max_attempts": 1,
+      "idempotency": "required",
+      "verification": [
+        {
+          "capability_ref": "capability://autogrammar.tillm/providers/verify/v1",
+          "expectation_schema_ref": "schema://autogrammar.tillm/providers/verified/v1"
+        }
+      ]
+    },
+    {
+      "id": "verify_cli_contracts",
+      "capability_ref": "capability://autogrammar.tillm/contracts/smoke/v1",
+      "kind": "query",
+      "effects": [
+        "read_data"
+      ],
+      "depends_on": [
+        "verify_provider_registry"
+      ],
+      "requires_approval": false,
+      "timeout_seconds": 120,
+      "max_attempts": 2,
+      "idempotency": "read_only",
+      "verification": [
+        {
+          "capability_ref": "capability://autogrammar.tillm/contracts/smoke/v1",
+          "expectation_schema_ref": "schema://autogrammar.tillm/drive/verify-receipt/v1"
+        }
+      ]
+    }
+  ]
+}
