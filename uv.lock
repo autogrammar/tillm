@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
@@ -2121,7 +2121,7 @@ wheels = [
 
 [[package]]
 name = "planfile"
-version = "0.1.126"
+version = "0.1.129"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "filelock" },
@@ -2133,11 +2133,12 @@ dependencies = [
     { name = "pyyaml" },
     { name = "requests" },
     { name = "rich" },
+    { name = "subactor-procache" },
     { name = "typer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ab/2d/06d608acea5b99a785b9772fbec65a7f5803e00d4a11a6851f3188cb8a61/planfile-0.1.126.tar.gz", hash = "sha256:e2b8f702a3eb33374104a110d550146b1ca501cb2ba99f2811eba1a6e27a6544", size = 419021, upload-time = "2026-09-15T13:16:01.868Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/37/cc/b0f84f76c1cc2e3bbc8fb120f5025a6eeee4d351520dd325831aac367b8d/planfile-0.1.129.tar.gz", hash = "sha256:e4b849d0c897dcd364dbca4f5c14d0dc0512a0bd1993b0be926cc94af15f202b", size = 858080, upload-time = "2026-12-12T13:47:32.51Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/14/ea/b23f488eb13860cac83351a40db1ad7ccb0b1f563aac3061089041dda41b/planfile-0.1.126-py3-none-any.whl", hash = "sha256:87e96ee45ddc5fd06b6e54a39f6dad9eea5d9a64a95d0a557a7319ed05a5f8c9", size = 362617, upload-time = "2026-09-15T13:15:59.74Z" },
+    { url = "https://files.pythonhosted.org/packages/30/e4/41917de9fef61c4ba0b07660dafd2fbb01695783418cfb0d23328b72d05a/planfile-0.1.129-py3-none-any.whl", hash = "sha256:7ae07e797f8a6b1f5746826afe405ae965359e168c7da4cca00181db148bc846", size = 605129, upload-time = "2026-12-12T13:47:30.158Z" },
 ]
 
 [[package]]
@@ -3141,6 +3142,15 @@ wheels = [
 ]
 
 [[package]]
+name = "subactor-procache"
+version = "0.1.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/9c/0d/ea0b74ca38c3a6c1bccfdbf12acc78d91a07b798cb6759bfa399f175d0ef/subactor_procache-0.1.0.tar.gz", hash = "sha256:7e458633f2337f6c0aeeee849aabdbd8055127d00dc217e3fdd23a9771e008cc", size = 36766, upload-time = "2026-12-03T19:17:11.025Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ee/48/df2cc59261f3348554068fef29ace721389919e1f1efeb57966cbf8ad4e9/subactor_procache-0.1.0-py3-none-any.whl", hash = "sha256:2e0207187e54f49fe166f54006ce357f254e15e6141360342f3fea23f3007d15", size = 21190, upload-time = "2026-12-03T19:17:09.869Z" },
+]
+
+[[package]]
 name = "testql"
 version = "1.2.66"
 source = { registry = "https://pypi.org/simple" }
@@ -3218,7 +3228,7 @@ wheels = [
 
 [[package]]
 name = "tillm"
-version = "0.1.44"
+version = "0.1.45"
 source = { editable = "." }
 
 [package.optional-dependencies]
@@ -3246,7 +3256,7 @@ requires-dist = [
     { name = "env2llm", marker = "extra == 'dev'", specifier = ">=0.1.12" },
     { name = "env2llm", marker = "extra == 'env'", specifier = ">=0.1.12" },
     { name = "goal", marker = "extra == 'dev'", specifier = ">=2.1.0" },
-    { name = "planfile", marker = "extra == 'planfile'", specifier = ">=0.1.117" },
+    { name = "planfile", marker = "extra == 'planfile'", specifier = ">=0.1.127" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0,<10.0" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.11,<0.16" },
     { name = "testql", marker = "python_full_version < '3.14' and extra == 'dev'", specifier = ">=1.2.64" },

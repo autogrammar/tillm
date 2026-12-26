@@ -1,0 +1,78 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-632",
+  "summary": "Release tillm 0.1.45",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-632/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "VERSION",
+    "pyproject.toml",
+    "uv.lock"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "a6debbcec7e0875b996d14f3566740f675fbe518",
+    "targetBranch": "main",
+    "outcome": "tillm 0.1.45 can be published with the changes merged since 0.1.44, among them the crush client that Koru expects.",
+    "nonGoals": [
+      "Change tillm code.",
+      "Update the README badge and the changelog, which another workstream owns."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Raise only the version, in the three files that state it for the package.",
+      "components": [
+        {
+          "name": "release",
+          "paths": [
+            "pyproject.toml",
+            "uv.lock",
+            "VERSION"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "uv lock --check",
+          "uv build",
+          "./project/governance-check.sh"
+        ],
+        "evidence": "The lock is current, and the built 0.1.45 wheel installs in a clean environment and lists the crush client."
+      }
+    ]
+  }
+}
